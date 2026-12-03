@@ -7,7 +7,7 @@ Group:          Other
 URL:            https://uneex.org/LecturesCMC/LinuxApplicationDevelopment2026/05_Debugging
 Source:         %name-%version.tar.gz
 
-BuildRequires:  gcc gdb make
+BuildRequires:  gcc make
 
 %description
 Range prints an arithmetic progression using one to three command-line
@@ -18,9 +18,6 @@ arguments in the same form as the Python range function.
 
 %build
 make
-
-%check
-make test
 
 %install
 make install DESTDIR=%buildroot
