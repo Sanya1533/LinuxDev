@@ -17,7 +17,7 @@ when the space key is pressed.
 %setup
 
 %build
-make
+%make_build CFLAGS="%optflags -std=c11 -Wall -Wextra -Wpedantic -Werror"
 
 %install
 make install DESTDIR=%buildroot
