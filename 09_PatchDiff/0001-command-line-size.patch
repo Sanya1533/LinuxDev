@@ -1,0 +1,29 @@
+diff --git a/maze.c b/maze.c
+--- a/maze.c
++++ b/maze.c
+@@ -112,10 +112,23 @@ static void generate_maze(int size, char path, char wall)
+     free(maze);
+ }
+ 
+-int main(void)
++int main(int argc, char *argv[])
+ {
++    int size;
++
++    if (argc != 2) {
++        fprintf(stderr, "Usage: %s size\n", argv[0]);
++        return 1;
++    }
++
++    size = atoi(argv[1]);
++    if (size < 2) {
++        fprintf(stderr, "Size must be at least 2\n");
++        return 1;
++    }
++
+     srand((unsigned)time(NULL));
+-    generate_maze(6, '.', '#');
++    generate_maze(size, '.', '#');
+ 
+     return 0;
+ }

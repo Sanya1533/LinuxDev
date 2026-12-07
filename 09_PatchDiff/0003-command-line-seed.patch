@@ -1,0 +1,38 @@
+diff --git a/maze.c b/maze.c
+--- a/maze.c
++++ b/maze.c
+@@ -115,27 +115,29 @@ static void generate_maze(int size, char path, char wall)
+ int main(int argc, char *argv[])
+ {
+     int size;
++    unsigned seed;
+     const char *symbols;
+ 
+-    if (argc != 3) {
+-        fprintf(stderr, "Usage: %s symbols size\n", argv[0]);
++    if (argc != 4) {
++        fprintf(stderr, "Usage: %s seed symbols size\n", argv[0]);
+         return 1;
+     }
+ 
+-    symbols = argv[1];
++    seed = (unsigned)strtoul(argv[1], NULL, 10);
++    symbols = argv[2];
+     if (strlen(symbols) != 2) {
+         fprintf(stderr, "Symbols must contain path and wall characters\n");
+         return 1;
+     }
+ 
+-    size = atoi(argv[2]);
++    size = atoi(argv[3]);
+     if (size < 2) {
+         fprintf(stderr, "Size must be at least 2\n");
+         return 1;
+     }
+ 
+-    srand((unsigned)time(NULL));
++    srand(seed);
+     generate_maze(size, symbols[0], symbols[1]);
+ 
+     return 0;
+ }
