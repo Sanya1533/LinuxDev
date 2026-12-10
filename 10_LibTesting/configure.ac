@@ -1,0 +1,14 @@
+AC_INIT([libbuf], [1.0], [alexk@localhost])
+AM_INIT_AUTOMAKE([foreign -Wall])
+AC_CONFIG_MACRO_DIRS([m4])
+AC_CONFIG_SRCDIR([buf.c])
+AC_CONFIG_HEADERS([config.h])
+
+AC_PROG_CC
+AM_PROG_AR
+LT_INIT
+PKG_PROG_PKG_CONFIG
+PKG_CHECK_MODULES([CHECK], [check])
+
+AC_CONFIG_FILES([Makefile])
+AC_OUTPUT
